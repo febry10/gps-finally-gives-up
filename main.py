@@ -14,10 +14,15 @@ ENTRY = "We have been driving past your house for twenty minutes. I am going to 
 
 
 def main() -> None:
+    # Self-check gate (entry.txt must be UTF-8, 1-200 chars, not blank).
+    assert ENTRY and ENTRY.strip(), "entry must not be blank"
+    assert 1 <= len(ENTRY) <= 200, "entry must be 1-200 characters"
     output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
+    with open(output_path, "r", encoding="utf-8") as f:
+        assert f.read().strip() == ENTRY, "entry.txt round-trip mismatch"
 
 
 if __name__ == "__main__":
